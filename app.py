@@ -14,8 +14,6 @@ st.set_page_config(
 # ─── CSS ──────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
 /* ══ STARFIELD BG ══ */
 .stApp {
     background-color: #000018;
@@ -65,10 +63,10 @@ section[data-testid="stMain"] > div {
 }
 
 /* ══ TYPOGRAPHY ══ */
-* { font-family: 'Comic Sans MS', 'Comic Sans', cursive !important; }
+* { font-family: 'Arial', 'Helvetica', sans-serif !important; }
 
 h1 {
-    font-family: 'Impact', 'Arial Black', sans-serif !important;
+    font-family: 'Arial Black', 'Arial Bold', sans-serif !important;
     text-transform: uppercase;
     letter-spacing: 4px;
     text-align: center;
@@ -79,7 +77,7 @@ h1 {
     margin-bottom: 12px !important;
 }
 h2, h3 {
-    font-family: 'Impact', 'Arial Black', sans-serif !important;
+    font-family: 'Arial Black', 'Arial Bold', sans-serif !important;
     text-transform: uppercase;
     color: #00ffff !important;
     letter-spacing: 2px;
@@ -115,9 +113,9 @@ div[data-testid="stButton"] > button {
     border-left:   2px solid #ffffff !important;
     border-bottom: 2px solid #404040 !important;
     border-right:  2px solid #404040 !important;
-    font-family: 'Arial', sans-serif !important;
+    font-family: 'Arial', 'Helvetica', sans-serif !important;
     font-weight: bold !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     text-transform: uppercase !important;
     letter-spacing: 1px !important;
     min-height: 44px !important;
@@ -214,7 +212,7 @@ div[data-testid="stMetric"] label { color: #00ffff !important; }
     font-weight: bold;
     margin: 2px;
     border-radius: 0;
-    font-family: 'Impact', sans-serif !important;
+    font-family: 'Arial', sans-serif !important;
     letter-spacing: 1px;
 }
 .chip-me   { background: #ff00ff; color: #000; border: 2px solid #ffff00; text-shadow: none; }
