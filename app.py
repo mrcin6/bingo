@@ -14,47 +14,261 @@ st.set_page_config(
 # ─── CSS ──────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-.block-container { padding: 1rem !important; max-width: 520px !important; margin: 0 auto; }
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-div[data-testid="stButton"] > button {
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    min-height: 48px;
+/* ══ STARFIELD BG ══ */
+.stApp {
+    background-color: #000018;
+    background-image:
+        radial-gradient(1px 1px at 10% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 5%,  #aaf, transparent),
+        radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 35%, #ffa, transparent),
+        radial-gradient(1px 1px at 70% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 20%, #aff, transparent),
+        radial-gradient(1px 1px at 95% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 90%, #faf, transparent),
+        radial-gradient(1px 1px at 60% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 33% 55%, #aaf, transparent),
+        radial-gradient(1px 1px at 77% 42%, #fff, transparent),
+        radial-gradient(1px 1px at 48% 92%, #ffa, transparent);
 }
 
+/* CRT scanlines overlay */
+.stApp::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ══ MAIN CONTAINER ══ */
+.block-container {
+    padding: 1rem !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+}
+
+section[data-testid="stMain"] > div {
+    background: rgba(0, 0, 40, 0.85) !important;
+    border: 3px solid #00ffff;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px rgba(0,255,255,0.2);
+    padding: 12px;
+}
+
+/* ══ TYPOGRAPHY ══ */
+* { font-family: 'Comic Sans MS', 'Comic Sans', cursive !important; }
+
+h1 {
+    font-family: 'Impact', 'Arial Black', sans-serif !important;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    padding: 10px 4px;
+    animation: rainbow-txt 2s linear infinite;
+    text-shadow: 3px 3px 0 #000;
+    border-bottom: 3px double #ff00ff;
+    margin-bottom: 12px !important;
+}
+h2, h3 {
+    font-family: 'Impact', 'Arial Black', sans-serif !important;
+    text-transform: uppercase;
+    color: #00ffff !important;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #000, 0 0 10px #00ffff;
+}
+
+@keyframes rainbow-txt {
+    0%   { color: #ff0000; }
+    16%  { color: #ff8800; }
+    33%  { color: #ffff00; }
+    50%  { color: #00ff00; }
+    66%  { color: #00ffff; }
+    83%  { color: #ff00ff; }
+    100% { color: #ff0000; }
+}
+
+@keyframes neon-pulse {
+    0%,100% { box-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff; }
+    50%      { box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, 0 0 60px #ff00ff; }
+}
+
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+/* ══ BUTTONS — Windows 95 bevel ══ */
+div[data-testid="stButton"] > button {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border-radius: 0 !important;
+    border-top:    2px solid #ffffff !important;
+    border-left:   2px solid #ffffff !important;
+    border-bottom: 2px solid #404040 !important;
+    border-right:  2px solid #404040 !important;
+    font-family: 'Arial', sans-serif !important;
+    font-weight: bold !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    min-height: 44px !important;
+    padding: 4px 6px !important;
+    box-shadow: 1px 1px 0 #000, inset 1px 1px 0 #dfdfdf !important;
+    transition: none !important;
+}
+div[data-testid="stButton"] > button:hover {
+    background: #d4d0c8 !important;
+}
+div[data-testid="stButton"] > button:active {
+    border-top:    2px solid #404040 !important;
+    border-left:   2px solid #404040 !important;
+    border-bottom: 2px solid #ffffff !important;
+    border-right:  2px solid #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Primary = neon marked cell */
+div[data-testid="stButton"] > button[kind="primary"] {
+    background: #ff00ff !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+    text-shadow: 1px 1px 0 #000 !important;
+    animation: neon-pulse 1.5s ease-in-out infinite !important;
+    font-size: 10px !important;
+}
+
+/* ══ TEXT INPUTS ══ */
+div[data-testid="stTextInput"] input {
+    background: #000 !important;
+    color: #00ff00 !important;
+    border: 2px solid #00ff00 !important;
+    border-radius: 0 !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 14px !important;
+    caret-color: #00ff00;
+}
+div[data-testid="stTextInput"] input:focus {
+    box-shadow: 0 0 8px #00ff00 !important;
+}
+div[data-testid="stTextInput"] label {
+    color: #00ffff !important;
+    font-weight: bold !important;
+}
+
+/* ══ SELECTBOX ══ */
+div[data-testid="stSelectbox"] > div > div {
+    background: #c0c0c0 !important;
+    border-radius: 0 !important;
+    color: #000 !important;
+    border: 2px inset !important;
+}
+div[data-testid="stSelectbox"] label {
+    color: #ffff00 !important;
+    font-weight: bold !important;
+}
+
+/* ══ MARKDOWN TEXT ══ */
+div[data-testid="stMarkdownContainer"] p { color: #ccccff !important; }
+
+/* ══ ALERTS ══ */
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    border-radius: 0 !important;
+    background: #001100 !important;
+    border-left: 6px solid #00ff00 !important;
+    color: #00ff00 !important;
+}
+
+/* ══ DIVIDER ══ */
+hr {
+    border: none !important;
+    border-top: 3px double #ff00ff !important;
+    margin: 12px 0 !important;
+}
+
+/* ══ CAPTION ══ */
+div[data-testid="stCaptionContainer"] p { color: #8888ff !important; font-style: italic !important; }
+
+/* ══ METRIC ══ */
+div[data-testid="stMetric"] {
+    background: #000030 !important;
+    border: 2px solid #0088ff !important;
+    padding: 6px !important;
+}
+div[data-testid="stMetric"] label { color: #00ffff !important; }
+[data-testid="stMetricValue"] { color: #ffff00 !important; font-family: 'Courier New', monospace !important; }
+
+/* ══ CUSTOM CLASSES ══ */
 .chip {
     display: inline-block;
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
     margin: 2px;
+    border-radius: 0;
+    font-family: 'Impact', sans-serif !important;
+    letter-spacing: 1px;
 }
-.chip-me   { background: #667eea; color: white; }
-.chip-opp  { background: #48bb78; color: white; }
-.chip-grey { background: #e2e8f0; color: #4a5568; }
+.chip-me   { background: #ff00ff; color: #000; border: 2px solid #ffff00; text-shadow: none; }
+.chip-opp  { background: #00ff00; color: #000; border: 2px solid #ffff00; }
+.chip-grey { background: #444; color: #aaa; border: 2px solid #666; }
 
 .bingo-banner {
     text-align: center;
-    font-size: 52px;
-    padding: 12px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    border-radius: 16px;
-    color: white;
-    margin: 8px 0;
+    font-size: 48px;
+    padding: 16px;
+    font-family: 'Impact', sans-serif !important;
+    background: repeating-linear-gradient(
+        45deg,
+        #ff0000, #ff0000 10px,
+        #ffff00 10px, #ffff00 20px,
+        #00ff00 20px, #00ff00 30px,
+        #00ffff 30px, #00ffff 40px,
+        #ff00ff 40px, #ff00ff 50px
+    );
+    background-size: 200% 200%;
+    animation: stripe-move 1s linear infinite;
+    color: #fff;
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+    border: 5px solid #000;
+    letter-spacing: 6px;
+}
+@keyframes stripe-move {
+    0%   { background-position: 0 0; }
+    100% { background-position: 100px 0; }
 }
 
 .share-box {
-    background: #f7fafc;
-    border: 2px dashed #667eea;
-    border-radius: 12px;
-    padding: 16px;
+    background: #000;
+    border: 3px solid #00ffff;
+    padding: 14px;
     margin: 8px 0;
     word-break: break-all;
-    font-family: monospace;
-    font-size: 14px;
-    color: #2d3748;
+    font-family: 'Courier New', monospace !important;
+    font-size: 13px;
+    color: #00ffff;
+    box-shadow: 0 0 15px #00ffff;
+}
+
+.retro-header {
+    background: linear-gradient(180deg, #000080 0%, #0000c8 50%, #000080 100%);
+    color: #ffffff;
+    padding: 4px 10px;
+    font-family: 'Arial', sans-serif !important;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #000;
+    margin-bottom: 8px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -199,37 +413,40 @@ def render_card(game, player, marks, interactive=True):
 
 # ─── Pages ────────────────────────────────────────────────────────────────────
 def page_home():
-    st.title("🎯 Bingo")
-    st.markdown("Stwórz planszę bingo z własnymi hasłami i zagraj z przyjacielem — każdy na swoim telefonie!")
-    st.divider()
+    st.markdown('<marquee behavior="scroll" direction="left" style="color:#ffff00;font-family:Impact;font-size:18px;letter-spacing:3px;">★ BINGO ZONE 3000 ★ PLAY NOW ★ BINGO ZONE 3000 ★ PLAY NOW ★</marquee>', unsafe_allow_html=True)
+    st.title("🎯 BINGO 🎯")
+    st.markdown('<p style="color:#00ffff;text-align:center;font-weight:bold;font-size:15px;">» Stwórz własną planszę • Zagraj z przyjacielem • Każdy na swoim telefonie! «</p>', unsafe_allow_html=True)
+    st.markdown('<hr style="border:2px solid #ffff00;">', unsafe_allow_html=True)
 
-    if st.button("✏️ Utwórz nową grę", use_container_width=True, type="primary"):
+    if st.button("✏️ [ UTWÓRZ NOWĄ GRĘ ]", use_container_width=True, type="primary"):
         st.session_state.page = "create"
         st.rerun()
 
-    st.caption("Masz już link do gry? Otwórz go na swoim telefonie.")
+    st.markdown('<p style="color:#8888ff;text-align:center;font-size:12px;font-style:italic;">Masz już link do gry? Otwórz go na swoim telefonie.</p>', unsafe_allow_html=True)
+    st.markdown('<p style="text-align:center;animation:blink 1s infinite;color:#ff00ff;font-weight:bold;">· · · · · · · · · · · · · · · · · · · ·</p>', unsafe_allow_html=True)
 
 
 def page_create():
-    st.title("✏️ Nowa gra")
+    st.markdown('<div class="retro-header"><span>■ KREATOR GRY BINGO v1.0</span><span>[ ? ][ □ ][ ✕ ]</span></div>', unsafe_allow_html=True)
+    st.title("✏️ NOWA GRA")
 
-    if st.button("← Wróć"):
+    if st.button("◄ WRÓĆ"):
         st.session_state.page = "home"
         st.rerun()
 
-    game_name = st.text_input("Nazwa gry", placeholder="np. Bingo na imprezie 🎉")
+    game_name = st.text_input(">> NAZWA GRY:", placeholder="np. Bingo na imprezie 🎉")
 
     grid_map = {
         "3×3  (9 haseł)": 3,
         "4×4  (16 haseł)": 4,
         "5×5  (24 hasła + FREE)": 5,
     }
-    grid_label = st.selectbox("Rozmiar planszy", list(grid_map.keys()), index=2)
+    grid_label = st.selectbox(">> ROZMIAR PLANSZY:", list(grid_map.keys()), index=2)
     grid_size  = grid_map[grid_label]
     free_center = grid_size == 5
     num_items   = grid_size ** 2 - (1 if free_center else 0)
 
-    st.markdown(f"#### Wpisz {num_items} haseł:")
+    st.markdown(f'<p style="color:#ffff00;font-family:Impact;font-size:16px;letter-spacing:2px;">▶ WPISZ {num_items} HASEŁ:</p>', unsafe_allow_html=True)
 
     # Pre-fill from session if returning to edit
     saved = st.session_state.get("draft_items", [""] * num_items)
@@ -255,15 +472,15 @@ def page_create():
     st.session_state.draft_items = items
     st.divider()
 
-    if st.button("🎮 Utwórz grę!", use_container_width=True, type="primary"):
+    if st.button("🎮 [ UTWÓRZ GRĘ! ]", use_container_width=True, type="primary"):
         filled = [x for x in items if x]
         if not game_name.strip():
-            st.error("Podaj nazwę gry!")
+            st.error("⚠ BŁĄD: Podaj nazwę gry!")
         elif len(filled) < num_items:
             missing = num_items - len(filled)
-            st.error(f"Brakuje {missing} haseł — wypełnij wszystkie pola.")
+            st.error(f"⚠ BŁĄD: Brakuje {missing} haseł — wypełnij wszystkie pola.")
         else:
-            with st.spinner("Tworzę grę…"):
+            with st.spinner(">>> INICJALIZACJA GRY... PROSZĘ CZEKAĆ..."):
                 game = db_create_game(game_name.strip(), items, grid_size, free_center)
             st.session_state.created_game_id = game["id"]
             st.session_state.pop("draft_items", None)
@@ -280,21 +497,22 @@ def page_share():
 
     game = db_get_game(game_id)
     if not game:
-        st.error("Błąd — nie znaleziono gry.")
+        st.error("BŁĄD KRYTYCZNY — nie znaleziono gry.")
         return
 
-    st.title("🎉 Gra gotowa!")
-    st.success(f"**{game['name']}** · {game['grid_size']}×{game['grid_size']}")
+    st.markdown('<marquee behavior="alternate" style="color:#00ff00;font-family:Impact;font-size:20px;">★★★ GRA GOTOWA! ★★★ GRA GOTOWA! ★★★</marquee>', unsafe_allow_html=True)
+    st.title("🎉 GRA GOTOWA!")
+    st.markdown(f'<p style="color:#00ff00;font-weight:bold;font-size:16px;border:2px solid #00ff00;padding:8px;">► {game["name"]} ◄ {game["grid_size"]}×{game["grid_size"]}</p>', unsafe_allow_html=True)
 
     base = st.secrets.get("APP_URL", "https://twoja-aplikacja.streamlit.app")
     link = f"{base}?game={game_id}"
 
-    st.markdown("#### 📲 Wyślij ten link znajomemu:")
+    st.markdown('<p style="color:#ffff00;font-family:Impact;font-size:14px;letter-spacing:2px;">📲 WYŚLIJ TEN LINK ZNAJOMEMU:</p>', unsafe_allow_html=True)
     st.markdown(f'<div class="share-box">{link}</div>', unsafe_allow_html=True)
-    st.caption("Każda osoba po wejściu w link dostaje swoją losową planszę.")
+    st.markdown('<p style="color:#8888ff;font-size:12px;">► Każda osoba po wejściu w link dostaje swoją losową planszę ◄</p>', unsafe_allow_html=True)
 
     st.divider()
-    if st.button("▶️ Zacznij grać!", use_container_width=True, type="primary"):
+    if st.button("▶ [ ZACZNIJ GRAĆ! ]", use_container_width=True, type="primary"):
         st.query_params["game"] = game_id
         st.session_state.pop("created_game_id", None)
         st.session_state.pop("page", None)
@@ -302,10 +520,11 @@ def page_share():
 
 
 def page_join(game):
+    st.markdown('<div class="retro-header"><span>■ BINGO ZONE 3000</span><span>[ ? ][ □ ][ ✕ ]</span></div>', unsafe_allow_html=True)
     st.title(f"🎯 {game['name']}")
     n = game["grid_size"]
     fc = " + FREE" if game["free_center"] else ""
-    st.caption(f"Plansza {n}×{n}{fc}")
+    st.markdown(f'<p style="color:#ffff00;font-family:\'Courier New\',monospace;font-size:13px;">PLANSZA: {n}×{n}{fc} &nbsp;|&nbsp; STATUS: <span style="color:#00ff00;animation:blink 1s infinite;">ONLINE</span></p>', unsafe_allow_html=True)
 
     players = db_get_players(game["id"])
     if players:
@@ -314,12 +533,12 @@ def page_join(game):
         st.markdown("")
 
     st.divider()
-    st.markdown("### Podaj swoje imię:")
-    name = st.text_input("Imię", placeholder="np. Marcin")
+    st.markdown('<p style="color:#00ffff;font-family:Impact;font-size:16px;letter-spacing:2px;">▶ WPISZ SWOJE IMIĘ GRACZA:</p>', unsafe_allow_html=True)
+    name = st.text_input("", placeholder="GRACZ_1")
 
-    if st.button("🎮 Dołącz!", use_container_width=True, type="primary"):
+    if st.button("🎮 [ DOŁĄCZ DO GRY! ]", use_container_width=True, type="primary"):
         if not name.strip():
-            st.error("Wpisz imię, żeby dołączyć.")
+            st.error("⚠ BŁĄD: Wpisz imię, żeby dołączyć.")
         else:
             grid_order = make_grid_order(
                 len(game["items"]), game["grid_size"], game["free_center"]
@@ -333,10 +552,9 @@ def page_play(game, player):
     marks    = db_get_marks(player["id"])
     has_bingo = check_bingo(player["grid_order"], marks, game["grid_size"])
 
-    # Header
-    st.markdown(f"## 🎯 {game['name']}")
+    st.markdown('<div class="retro-header"><span>■ BINGO ZONE 3000</span><span>[ ? ][ □ ][ ✕ ]</span></div>', unsafe_allow_html=True)
+    st.title(f"🎯 {game['name']}")
 
-    # Player chips
     all_players = db_get_players(game["id"])
     opponents   = [p for p in all_players if p["id"] != player["id"]]
     col_me, col_opp = st.columns(2)
@@ -345,7 +563,7 @@ def page_play(game, player):
     total_cells = game["grid_size"] ** 2
     with col_me:
         st.markdown(
-            f'<span class="chip chip-me">👤 {player["name"]} · {my_count}/{total_cells} ✅</span>',
+            f'<span class="chip chip-me">P1: {player["name"]} [{my_count}/{total_cells}]</span>',
             unsafe_allow_html=True,
         )
     with col_opp:
@@ -353,18 +571,19 @@ def page_play(game, player):
             opp       = opponents[0]
             opp_count = db_get_mark_count(opp["id"]) + (1 if game["free_center"] else 0)
             st.markdown(
-                f'<span class="chip chip-opp">👥 {opp["name"]} · {opp_count}/{total_cells} ✅</span>',
+                f'<span class="chip chip-opp">P2: {opp["name"]} [{opp_count}/{total_cells}]</span>',
                 unsafe_allow_html=True,
             )
         else:
             st.markdown(
-                '<span class="chip chip-grey">👥 Czeka na gracza…</span>',
+                '<span class="chip chip-grey">P2: &lt;CZEKA NA GRACZA...&gt;</span>',
                 unsafe_allow_html=True,
             )
 
     if has_bingo:
         st.balloons()
-        st.markdown('<div class="bingo-banner">🏆 BINGO! 🏆</div>', unsafe_allow_html=True)
+        st.markdown('<div class="bingo-banner">★ BINGO! ★</div>', unsafe_allow_html=True)
+        st.markdown('<marquee behavior="alternate" style="color:#ffff00;font-size:16px;font-family:Impact;">*** GRATULACJE! WYGRAŁEŚ! *** GRATULACJE! WYGRAŁEŚ! ***</marquee>', unsafe_allow_html=True)
 
     st.divider()
     render_card(game, player, marks)
@@ -372,10 +591,12 @@ def page_play(game, player):
 
     col_r, col_i = st.columns([1, 1])
     with col_r:
-        if st.button("🔄 Odśwież", use_container_width=True):
+        if st.button("⟳ [ ODŚWIEŻ ]", use_container_width=True):
             st.rerun()
     with col_i:
-        st.caption("Kliknij pole, żeby zaznaczyć. Odśwież, żeby zobaczyć postęp znajomego.")
+        marked_count = len(marks) + (1 if game["free_center"] else 0)
+        st.markdown(f'<p style="color:#ffff00;font-family:\'Courier New\',monospace;font-size:13px;text-align:center;border:2px solid #333;padding:6px;">ZAZNACZONE:<br><span style="color:#00ff00;font-size:18px;">{marked_count}/{total_cells}</span></p>', unsafe_allow_html=True)
+    st.markdown('<p style="color:#555;font-size:11px;text-align:center;font-style:italic;">Kliknij pole aby zaznaczyć • Odśwież aby zobaczyć postęp znajomego</p>', unsafe_allow_html=True)
 
 
 # ─── Router ───────────────────────────────────────────────────────────────────
