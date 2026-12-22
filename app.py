@@ -104,44 +104,36 @@ h2, h3 {
     50%      { opacity: 0; }
 }
 
-/* ══ BUTTONS — Windows 95 bevel ══ */
+/* ══ BUTTONS — niezaznaczone: ciemne + biały tekst ══ */
 div[data-testid="stButton"] > button {
-    background: #c0c0c0 !important;
-    color: #000 !important;
+    background: #0a0a2e !important;
+    color: #ffffff !important;
     border-radius: 0 !important;
-    border-top:    2px solid #ffffff !important;
-    border-left:   2px solid #ffffff !important;
-    border-bottom: 2px solid #404040 !important;
-    border-right:  2px solid #404040 !important;
+    border: 2px solid #3333aa !important;
     font-family: 'Arial', 'Helvetica', sans-serif !important;
     font-weight: bold !important;
     font-size: 12px !important;
     text-transform: uppercase !important;
-    letter-spacing: 1px !important;
+    letter-spacing: 0.5px !important;
     min-height: 44px !important;
     padding: 4px 6px !important;
-    box-shadow: 1px 1px 0 #000, inset 1px 1px 0 #dfdfdf !important;
     transition: none !important;
+    line-height: 1.3 !important;
 }
 div[data-testid="stButton"] > button:hover {
-    background: #d4d0c8 !important;
-}
-div[data-testid="stButton"] > button:active {
-    border-top:    2px solid #404040 !important;
-    border-left:   2px solid #404040 !important;
-    border-bottom: 2px solid #ffffff !important;
-    border-right:  2px solid #ffffff !important;
-    box-shadow: none !important;
+    background: #111155 !important;
+    border-color: #6666ff !important;
+    color: #00ffff !important;
 }
 
-/* Primary = neon marked cell */
+/* Primary = neon zaznaczone */
 div[data-testid="stButton"] > button[kind="primary"] {
-    background: #ff00ff !important;
-    color: #ffff00 !important;
+    background: #cc00cc !important;
+    color: #ffffff !important;
     border: 2px solid #ffff00 !important;
-    text-shadow: 1px 1px 0 #000 !important;
+    text-shadow: 1px 1px 2px #000 !important;
     animation: neon-pulse 1.5s ease-in-out infinite !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
 }
 
 /* ══ TEXT INPUTS ══ */
