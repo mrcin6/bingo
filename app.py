@@ -1,6 +1,6 @@
 import streamlit as st
 from supabase import create_client
-import uuid
+from streamlit_autorefresh import st_autorefresh
 import random
 
 # ─── Page config ──────────────────────────────────────────────────────────────
@@ -535,6 +535,8 @@ def page_join(game):
             )
             player = db_create_player(game["id"], name.strip(), grid_order)
             st.session_state.player_id = player["id"]
+            # Zapisz player_id w URL — przeżyje odświeżenie i powrót do karty
+            st.query_params["p"] = player["id"]
             st.rerun()
 
 
@@ -586,7 +588,10 @@ def page_play(game, player):
     with col_i:
         marked_count = len(marks) + (1 if game["free_center"] else 0)
         st.markdown(f'<p style="color:#ffff00;font-family:\'Courier New\',monospace;font-size:13px;text-align:center;border:2px solid #333;padding:6px;">ZAZNACZONE:<br><span style="color:#00ff00;font-size:18px;">{marked_count}/{total_cells}</span></p>', unsafe_allow_html=True)
-    st.markdown('<p style="color:#555;font-size:11px;text-align:center;font-style:italic;">Kliknij pole aby zaznaczyć • Odśwież aby zobaczyć postęp znajomego</p>', unsafe_allow_html=True)
+    st.markdown('<p style="color:#555;font-size:11px;text-align:center;font-style:italic;">Auto-sync co 5s • Kliknij pole aby zaznaczyć</p>', unsafe_allow_html=True)
+
+    # Auto-odświeżanie co 5 sekund (synchronizacja ze znajomym)
+    st_autorefresh(interval=5000, key="game_autorefresh")
 
 
 # ─── Router ───────────────────────────────────────────────────────────────────
@@ -600,11 +605,16 @@ if game_id:
             st.query_params.clear()
             st.rerun()
     else:
-        pid    = st.session_state.get("player_id")
+        # Szukaj player_id najpierw w URL (?p=...), potem w session_state
+        pid = st.query_params.get("p") or st.session_state.get("player_id")
         player = db_get_player(pid)
         if player and player["game_id"] != game_id:
             player = None
         if player:
+            # Utrzymuj player_id w session_state i URL
+            st.session_state.player_id = player["id"]
+            if not st.query_params.get("p"):
+                st.query_params["p"] = player["id"]
             page_play(game, player)
         else:
             page_join(game)
