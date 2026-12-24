@@ -328,6 +328,15 @@ def db_get_mark_count(player_id):
     r = sb.table("bingo_marks").select("id", count="exact").eq("player_id", player_id).execute()
     return r.count or 0
 
+def db_reset_game(game):
+    """Czyści zaznaczenia wszystkich graczy i losuje im nowe plansze."""
+    sb.table("bingo_marks").delete().eq("game_id", game["id"]).execute()
+    for p in db_get_players(game["id"]):
+        grid_order = make_grid_order(
+            len(game["items"]), game["grid_size"], game["free_center"]
+        )
+        sb.table("bingo_players").update({"grid_order": grid_order}).eq("id", p["id"]).execute()
+
 # ─── Game logic ───────────────────────────────────────────────────────────────
 def make_grid_order(num_items, grid_size, free_center):
     total = grid_size * grid_size
@@ -540,6 +549,30 @@ def page_join(game):
             st.rerun()
 
 
+def render_reset(game):
+    # Stan w session_state, żeby auto-odświeżanie nie zamykało potwierdzenia
+    confirm_key = f"confirm_reset_{game['id']}"
+    st.divider()
+
+    if not st.session_state.get(confirm_key):
+        if st.button("↺ [ RESETUJ GRĘ ]", key="reset_ask", use_container_width=True):
+            st.session_state[confirm_key] = True
+            st.rerun()
+        return
+
+    st.warning("Zresetować grę? Zaznaczenia WSZYSTKICH graczy znikną, a każdy dostanie nową losową planszę.")
+    col_yes, col_no = st.columns(2)
+    with col_yes:
+        if st.button("✔ [ TAK, RESETUJ ]", key="reset_yes", use_container_width=True, type="primary"):
+            db_reset_game(game)
+            st.session_state.pop(confirm_key, None)
+            st.rerun()
+    with col_no:
+        if st.button("✕ [ ANULUJ ]", key="reset_no", use_container_width=True):
+            st.session_state.pop(confirm_key, None)
+            st.rerun()
+
+
 def page_play(game, player):
     marks    = db_get_marks(player["id"])
     has_bingo = check_bingo(player["grid_order"], marks, game["grid_size"])
@@ -589,6 +622,8 @@ def page_play(game, player):
         marked_count = len(marks) + (1 if game["free_center"] else 0)
         st.markdown(f'<p style="color:#ffff00;font-family:\'Courier New\',monospace;font-size:13px;text-align:center;border:2px solid #333;padding:6px;">ZAZNACZONE:<br><span style="color:#00ff00;font-size:18px;">{marked_count}/{total_cells}</span></p>', unsafe_allow_html=True)
     st.markdown('<p style="color:#555;font-size:11px;text-align:center;font-style:italic;">Auto-sync co 5s • Kliknij pole aby zaznaczyć</p>', unsafe_allow_html=True)
+
+    render_reset(game)
 
     # Auto-odświeżanie co 5 sekund (synchronizacja ze znajomym)
     st_autorefresh(interval=5000, key="game_autorefresh")
