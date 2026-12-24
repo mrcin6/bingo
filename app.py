@@ -328,14 +328,9 @@ def db_get_mark_count(player_id):
     r = sb.table("bingo_marks").select("id", count="exact").eq("player_id", player_id).execute()
     return r.count or 0
 
-def db_reset_game(game):
-    """Czyści zaznaczenia wszystkich graczy i losuje im nowe plansze."""
-    sb.table("bingo_marks").delete().eq("game_id", game["id"]).execute()
-    for p in db_get_players(game["id"]):
-        grid_order = make_grid_order(
-            len(game["items"]), game["grid_size"], game["free_center"]
-        )
-        sb.table("bingo_players").update({"grid_order": grid_order}).eq("id", p["id"]).execute()
+def db_reset_game(game_id):
+    """Czyści zaznaczenia wszystkich graczy; plansze zostają bez zmian."""
+    sb.table("bingo_marks").delete().eq("game_id", game_id).execute()
 
 # ─── Game logic ───────────────────────────────────────────────────────────────
 def make_grid_order(num_items, grid_size, free_center):
@@ -560,11 +555,11 @@ def render_reset(game):
             st.rerun()
         return
 
-    st.warning("Zresetować grę? Zaznaczenia WSZYSTKICH graczy znikną, a każdy dostanie nową losową planszę.")
+    st.warning("Zresetować grę? Zaznaczenia WSZYSTKICH graczy znikną, plansze zostaną te same.")
     col_yes, col_no = st.columns(2)
     with col_yes:
         if st.button("✔ [ TAK, RESETUJ ]", key="reset_yes", use_container_width=True, type="primary"):
-            db_reset_game(game)
+            db_reset_game(game["id"])
             st.session_state.pop(confirm_key, None)
             st.rerun()
     with col_no:
